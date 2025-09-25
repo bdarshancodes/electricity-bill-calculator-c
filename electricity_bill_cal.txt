@@ -1,0 +1,78 @@
+#include<stdio.h>
+void main(){
+int ac;
+char c;
+int u;
+float total;
+int e;
+printf("-----The City Power Company----\n");
+printf("---Please enter your A/c no.---\n");
+scanf("%d",&ac);
+printf("---Please enter your code ---\n");
+printf(" For Residencial  code is -'R'\n");
+printf(" For Commercial  code is -'C'\n");
+printf(" For Industrial code is -'I'\n");
+scanf("%s",&c);
+printf("Please enter your consumption in Kwh\n");
+scanf("%d",&u);
+
+
+switch (c)
+{
+case 'R': total=6+(u*0.052);
+printf("  Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n",ac,u,total);
+    break;
+case 'C': if(u<=1000){
+    total=60;
+    printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    else{
+        e=u-1000;
+
+        total=60+(0.045*e);
+        printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    break;
+case 'I':
+int o;
+printf("Please let us know about your uses time..\n");
+printf("for peak hours please enter 1 and for off peak hours please enter 2 ....\n");
+scanf("%d",&o);
+switch (o)
+{
+case 1:
+    if(u<=1000){
+       total=76;
+       printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    else{
+        e=u-1000;
+
+        total=76+(0.065*e);
+        printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    break;
+case 2:
+if(u<=1000){
+       total=40;
+       printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    else{
+        e=u-1000;
+
+        total=40+(0.028*e);
+        printf(" Hello A/c ID - %d total consumption  is %d kwh and your bill amount is Rs. %f \n", ac,u,total);
+    }
+    break;
+
+default:
+printf("Please enter a valid number 1,2...\n");
+    break;
+}
+break;
+default:
+printf("Please enter a valid choice  'R','C','I' \n");
+    break;
+}
+
+}
